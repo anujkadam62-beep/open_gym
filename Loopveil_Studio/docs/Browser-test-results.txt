@@ -1,0 +1,2 @@
+PASS Owner at 1440px
+PASS Front desk at 390px

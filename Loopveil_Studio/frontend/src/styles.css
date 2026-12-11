@@ -1,0 +1,254 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css";
+
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("/barlow-condensed-600.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@theme inline {
+  --color-background: var(--lv-background);
+  --color-foreground: var(--lv-foreground);
+  --color-card: var(--lv-card);
+  --color-card-foreground: var(--lv-foreground);
+  --color-popover: var(--lv-card);
+  --color-popover-foreground: var(--lv-foreground);
+  --color-primary: var(--lv-primary);
+  --color-primary-foreground: var(--lv-primary-foreground);
+  --color-secondary: var(--lv-secondary);
+  --color-secondary-foreground: var(--lv-secondary-foreground);
+  --color-muted: var(--lv-muted);
+  --color-muted-foreground: var(--lv-muted-foreground);
+  --color-accent: var(--lv-accent);
+  --color-accent-foreground: var(--lv-foreground);
+  --color-destructive: var(--lv-destructive);
+  --color-border: var(--lv-border);
+  --color-input: var(--lv-input);
+  --color-ring: var(--lv-ring);
+}
+
+.loopveil-shadcn {
+  --lv-background: #f4f7fb;
+  --lv-card: #fff;
+  --lv-foreground: #172642;
+  --lv-primary: #2057cc;
+  --lv-primary-foreground: #fff;
+  --lv-secondary: #e7efff;
+  --lv-secondary-foreground: #173f96;
+  --lv-muted: #eff3f9;
+  --lv-muted-foreground: #50627d;
+  --lv-accent: #e9f0fd;
+  --lv-destructive: #9e2735;
+  --lv-border: #dce5f1;
+  --lv-input: #c9d5e7;
+  --lv-ring: #2057cc;
+  --lv-urgent: #8e3428;
+  --lv-urgent-surface: #fcece6;
+  --lv-upcoming: #774817;
+  --lv-upcoming-surface: #fff1da;
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+  color: var(--lv-foreground);
+}
+.lv-overview-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+.lv-overview-header h1 {
+  margin-top: 10px;
+  font-family: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 600;
+  letter-spacing: -.015em;
+  line-height: .98;
+}
+.lv-overview-header p { margin-top: 8px; font-size: 15px; color: var(--lv-muted-foreground); }
+.lv-overview-date {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--lv-muted-foreground);
+  font-size: 12px;
+}
+.lv-overview-date > svg { width: 16px; height: 16px; }
+:where(.loopveil-shadcn button) { appearance: none; background-color: transparent; color: inherit; border: 0 solid transparent; }
+.loopveil-shadcn [data-slot="button"] { text-decoration: none; min-height: 32px; }
+.lv-overview-header [data-slot="button"] { min-height: 44px; padding-inline: 16px; }
+.loopveil-shadcn [data-slot="toggle-group-item"] { min-height: 36px; padding-inline: 12px; }
+.loopveil-shadcn :is(a, button):focus-visible { outline: 2px solid var(--lv-ring); outline-offset: 2px; }
+
+.lv-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  border: 0;
+  background: transparent;
+}
+.lv-metric [data-slot="card"] { transition: background-color 140ms ease; }
+.lv-metric:hover [data-slot="card"] { background: var(--lv-background); }
+.lv-metric-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--lv-secondary);
+  color: var(--lv-secondary-foreground);
+}
+.lv-metric-icon svg { width: 18px; height: 18px; }
+.lv-metric-number {
+  font-size: clamp(21px, 2.6vw, 34px);
+  font-weight: 650;
+  letter-spacing: -.04em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.lv-overview-workspace, .lv-overview-detail { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 16px; min-width: 0; }
+.lv-renewal-card { container: renewal-list / inline-size; }
+.lv-queue-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; }
+.lv-queue-toolbar [data-state="on"] { color: var(--lv-secondary-foreground); background: var(--lv-secondary); }
+.lv-renewal-card h2, .lv-overview-detail h2 {
+  font-family: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1;
+}
+.lv-renewal-buttons { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+.lv-renewal-meta, .lv-renewal-follow-up { display: flex; flex-wrap: wrap; gap: 0 6px; margin-top: 4px; color: var(--lv-muted-foreground); font-size: 12px; }
+.lv-renewal-meta > :first-child:not(:last-child)::after { content: " ·"; }
+.lv-renewal-follow-up { color: var(--lv-secondary-foreground); }
+.lv-renewal-member { white-space: normal; overflow-wrap: anywhere; }
+.lv-renewal-expiry { white-space: normal; }
+.lv-renewal-expiry time { white-space: nowrap; }
+.lv-renewal-expiry [data-urgency="urgent"] { color: var(--lv-urgent); background: var(--lv-urgent-surface); }
+.lv-renewal-expiry [data-urgency="upcoming"] { color: var(--lv-upcoming); background: var(--lv-upcoming-surface); }
+@media (min-width: 800px) and (max-width: 1249px) {
+  .lv-overview-detail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1250px) {
+  .lv-overview-workspace { grid-template-columns: minmax(0, 1fr) minmax(284px, .43fr); }
+  .lv-overview-detail .lv-operation > a { grid-column: 2 / -1; justify-self: start; }
+}
+
+.lv-membership {
+  --lv-card: #15294d;
+  --lv-foreground: #eff5ff;
+  --lv-muted-foreground: #bcd1f0;
+  --lv-border: #3a547b;
+  --lv-chart-active: #85b4ff;
+  --lv-chart-other: #45618e;
+}
+.lv-membership-body {
+  display: grid;
+  grid-template-columns: minmax(100px, 146px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(12px, 2vw, 26px);
+}
+.lv-membership-visual { position: relative; aspect-ratio: 1; }
+.lv-membership-value {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 2px;
+  pointer-events: none;
+}
+.lv-membership-value strong { font-size: clamp(22px, 2.8vw, 32px); letter-spacing: -.035em; line-height: 1; }
+.lv-membership-value span { color: var(--lv-muted-foreground); font-size: 12px; }
+.lv-membership-legend { margin: 0; }
+.lv-membership-legend > div:not([data-slot]) { display: flex; justify-content: space-between; gap: 8px; padding-block: 9px; }
+.lv-membership-legend dt { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.lv-membership-legend dd { margin: 0; font-weight: 600; }
+.lv-membership-legend dt span { flex: 0 0 8px; height: 8px; border-radius: 50%; }
+.lv-membership-legend [data-series="active"] { background: var(--lv-chart-active); }
+.lv-membership-legend [data-series="other"] { background: var(--lv-chart-other); }
+
+.lv-operation {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+.lv-operation h3 { font-size: 14px; }
+.lv-operation p { margin-top: 3px; font-size: 12px; }
+.lv-operation-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  color: var(--lv-secondary-foreground);
+  background: var(--lv-muted);
+}
+.lv-operation-icon svg { width: 17px; height: 17px; }
+
+.lv-renewal-table { border: 1px solid var(--lv-border); border-radius: 10px; overflow: hidden; }
+.lv-renewal-table table { min-width: 0; }
+.lv-renewal-table :is(th, td) { padding: 10px 12px; }
+.lv-renewal-table th { background: var(--lv-background); color: var(--lv-muted-foreground); }
+.lv-renewal-table :is(td, th).text-right { text-align: right; }
+.lv-renewal-table tbody td { border-top: 1px solid var(--lv-border); }
+.lv-renewal-table tr { border-color: var(--lv-border); }
+.lv-renewal-member { min-width: 105px; }
+.lv-renewal-amount { white-space: nowrap; }
+.lv-renewal-expiry { min-width: 110px; }
+.lv-member-link { font-weight: 600; color: var(--lv-foreground); text-decoration: none; }
+.lv-member-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.lv-mobile-label { display: none; }
+
+@media (max-width: 1060px) {
+  .lv-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .loopveil-shadcn :is([data-slot="button"], [data-slot="toggle-group-item"]) { min-height: 44px; }
+  .lv-renewal-buttons { gap: 8px; }
+}
+@container renewal-list (max-width: 605px) {
+  .lv-renewal-card [data-slot="card-header"] { grid-template-columns: minmax(0, 1fr); }
+  .lv-renewal-card [data-slot="card-action"] { grid-area: auto; justify-self: start; margin-top: 7px; }
+  .lv-renewal-table thead {
+    position: absolute;
+    width: 1px; height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .lv-renewal-table :is(table, tbody) { display: block; }
+  .lv-renewal-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 7px 10px;
+    padding: 12px;
+  }
+  .lv-renewal-table :is(th, td) { padding: 0; border: 0; }
+  .lv-renewal-table tbody td { display: block; border: 0; min-width: 0; }
+  .lv-renewal-table tr + tr { border-top: 1px solid var(--lv-border); }
+  .lv-renewal-expiry, .lv-renewal-actions { grid-column: 1 / -1; }
+  .lv-renewal-amount { grid-column: 2; grid-row: 1; }
+  .lv-mobile-label { display: inline; font-size: 12px; color: var(--lv-muted-foreground); }
+}
+@media (max-width: 410px) {
+  .lv-metrics { gap: 9px; }
+  .lv-membership-body { grid-template-columns: 104px minmax(0, 1fr); }
+  .lv-operation { grid-template-columns: auto minmax(0, 1fr); }
+  .lv-operation > :last-child { grid-column: 2; justify-self: start; }
+}
+@media (pointer: coarse) {
+  .loopveil-shadcn :is([data-slot="button"], [data-slot="toggle-group-item"]) { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loopveil-shadcn * { transition: none !important; animation: none !important; }
+}
+
+@container renewal-list (min-width: 720px) {
+  .lv-renewal-buttons { flex-wrap: nowrap; }
+}

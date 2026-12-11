@@ -1,0 +1,20 @@
+v1-pilot.log
+PASS staff-only accounts, old sessions, URLs and removed actions blocked
+PASS cross-gym isolation
+PASS front desk invitation, single-use code, owner-only revocation
+PASS member registration and staff permissions
+PASS inclusive dates, overlapping renewal rejected, partial payment, retry, reversal permissions
+PASS attendance recorded once per day
+PASS CSV preview and confirmed import
+PASS renewal contact records
+PASS subscription gating and retained owner export
+9 scenario groups passed.
+
+v1-business.log
+Ran 7 tests in 5.568s
+OK
+
+v1-functional.log
+Ran 3 tests in 2.235s
+OK
+Acceptance persisted and restored for 2026-12-07: ₹3,000 + ₹2,000, ₹0 original term due, 1 visit, renewed through 2027-02-04, integration adapter contract verified.
